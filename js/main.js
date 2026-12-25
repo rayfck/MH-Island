@@ -22,6 +22,59 @@
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.05);
     const elapsed = clock.elapsedTime;
+    import * as THREE from 'three';
+import RAPIER from '@dimforge/rapier3d-compat';
+
+export async function initPhysics(scene) {
+  await RAPIER.init();
+
+  const gravity = { x: 0.0, y: -9.81, z: 0.0 };
+  const world = new RAPIER.World(gravity);
+
+  // Ensure world matrices are up to date before computing Box3 bounds
+  scene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3();
+  const size = new THREE.Vector3();
+  const center = new THREE.Vector3();
+
+  const colliders = [];
+
+  scene.traverse((child) =&gt; {
+    if (!child.isMesh) return;
+
+    const name = child.name.toLowerCase();
+    const isTreeTrunk = name.includes('trunk');
+    const isRock = name.includes('rock') || name.includes('boulder') || name.includes('stone');
+
+    if (!isTreeTrunk &amp;&amp; !isRock) return;
+
+    box.setFromObject(child);
+    box.getSize(size);
+    box.getCenter(center);
+
+    // Rapier cuboid takes half-extents (size / 2)
+    const hx = Math.max(size.x / 2, 0.01);
+    const hy = Math.max(size.y / 2, 0.01);
+    const hz = Math.max(size.z / 2, 0.01);
+
+    const bodyDesc = RAPIER.RigidBodyDesc.fixed()
+      .setTranslation(center.x, center.y, center.z);
+    const rigidBody = world.createRigidBody(bodyDesc);
+
+    const colliderDesc = RAPIER.ColliderDesc.cuboid(hx, hy, hz);
+    const collider = world.createCollider(colliderDesc, rigidBody);
+
+    colliders.push({ mesh: child, rigidBody, collider });
+  });
+
+  return { world, colliders };
+}
+
+// Call inside your Three.js animation loop (fixed timestep recommended):
+// const PHYSICS_DT = 1 / 60;
+// world.timestep = PHYSICS_DT;
+// world.step();
 
     // Gather movement input
     let moveX = input.joyInput.x;
