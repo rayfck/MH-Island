@@ -365,9 +365,9 @@
   caveGroup.add(waterfallMain);
   caveGroup.add(waterfallCrest);
 
-  // Terrain Rocks Under the Cascade Arc
+   // Terrain Rocks Under the Cascade Arc
   const underArcSteps = 7;
-  for (let i = 0; i < underArcSteps; i++) {
+  for (let i = 0; i &lt; underArcSteps; i++) {
     const frac = (i + 0.5) / underArcSteps;
     const v = 0.22 + frac * 0.68;
     const spine = evalWaterfallSpine(v);
@@ -388,11 +388,11 @@
     coreRock.receiveShadow = true;
     caveGroup.add(coreRock);
 
-    [-1, 1].forEach((side) => {
+    [-1, 1].forEach((side) =&gt; {
       const flankR = coreRadius * 0.78;
       const flankRock = new THREE.Mesh(
         new THREE.DodecahedronGeometry(flankR, 0),
-        side < 0 ? rockMat : darkRockMat
+        side &lt; 0 ? rockMat : darkRockMat
       );
       flankRock.position.set(side * (1.75 + (i % 2) * 0.35), groundLocalY + gapHeight * 0.4 - 0.25, spine.z - 0.35 + side * 0.2);
       flankRock.scale.set(1.15, Math.max(0.8, (gapHeight * 0.55) / flankR), 1.25);
