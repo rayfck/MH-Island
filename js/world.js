@@ -365,16 +365,16 @@
   caveGroup.add(waterfallMain);
   caveGroup.add(waterfallCrest);
 
-   // Terrain Rocks Under the Cascade Arc
-  const underArcSteps = 7;
-  for (let i = 0; i &lt; underArcSteps; i++) {
-    const frac = (i + 0.5) / underArcSteps;
-    const v = 0.22 + frac * 0.68;
-    const spine = evalWaterfallSpine(v);
-    const worldX = caveBaseX + normX * spine.z;
-    const worldZ = caveBaseZ + normZ * spine.z;
-    const groundLocalY = getTerrainHeight(worldX, worldZ) - caveBaseY;
-    const gapHeight = Math.max(1.2, spine.y - groundLocalY);
+ // Terrain Rocks Under the Cascade Arc
+const underArcSteps = 7;
+for (let i = 0; i < underArcSteps; i++) {
+const frac = (i + 0.5) / underArcSteps;
+const v = 0.22 + frac * 0.48;
+const spine = evalWaterfallSpine(v);
+const worldX = caveBaseX + normX * spine.z;
+const worldZ = caveBaseZ + normZ * spine.z;
+const groundLocalY = getTerrainHeight(worldX, worldZ) - caveBaseY;
+const gapHeight = Math.max(0.6, spine.y - groundLocalY);
 
     const coreRadius = Math.max(1.25, Math.min(2.35, gapHeight * 0.52 + 0.85));
     const coreRock = new THREE.Mesh(
